@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./todo.css">
+</head>
+<body>
+    <div class="container">
+        <input id="input-field" type="text" placeholder="Enter the Task">
+        <button id="create-btn">Create</button>
+    </div>
+    <ul id="tasks-btn"></ul>
+</body>
+<script>
+    var input = document.getElementById("input-field");
+    var create = document.getElementById("create-btn");
+    var tasks = document.getElementById("tasks-btn");
+    create.addEventListener("click",function(){
+        var inputvalue = input.value;
+
+        const li = document.createElement('li');
+        li.textContent = inputvalue;
+
+        const completeBtn = document.createElement('button');
+        completeBtn.textContent = "Complete";
+        completeBtn.classList.add("complete-btn");
+        completeBtn.addEventListener("click",function(){
+            completeBtn.textContent = "Completed";
+            li.classList.add("completed");
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = "Delete";
+        deleteBtn.classList.add("delete-btn");
+        deleteBtn.addEventListener("click",function(){
+            li.remove();
+        });
+
+        li.appendChild(completeBtn); 
+        li.appendChild(deleteBtn);
+        
+
+        tasks.appendChild(li);
+
+        input.value="";
+    });
+</script>
+</html>
